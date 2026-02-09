@@ -1,5 +1,5 @@
 function initSubmitContact() {
-    $('#contactForm').on('submit', function (event) {
+    $('#contact-form').on('submit', function (event) {
         event.preventDefault();
 
         var $email = $('#email');
@@ -23,7 +23,7 @@ function initSubmitContact() {
         } else {
             $errorMessage.addClass('hidden');
             $successMessage.removeClass('hidden');
-            $('#contactForm')[0].reset();
+            $('#contact-form')[0].reset();
 
             setTimeout(function () {
                 $successMessage.addClass('hidden');
@@ -33,7 +33,7 @@ function initSubmitContact() {
 }
 
 function initSubmitNewsletter() {
-    $('#newsletterForm').on('submit', function(event) {
+    $('#newsletter-form').on('submit', function(event) {
         event.preventDefault();
 
         var $email = $('#newsletter-email');
@@ -63,16 +63,21 @@ function initSubmitNewsletter() {
 
         if (isValid) {
             $successMessage.removeClass('hidden');
-            $('#newsletterForm')[0].reset();
+            $('#newsletter-form')[0].reset();
             setTimeout(function() {
                 $successMessage.addClass('hidden');
             }, 3000);
         } else {
             $errorMessage.removeClass('hidden');
-            $('#newsletterForm')[0].reset();
+            $('#newsletter-form')[0].reset();
             setTimeout(function() {
                 $errorMessage.addClass('hidden');
             }, 3000);
         }
     });
 }
+
+$(document).ready(function(){
+    initSubmitContact();
+    initSubmitNewsletter();
+})
